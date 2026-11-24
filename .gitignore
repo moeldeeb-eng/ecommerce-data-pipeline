@@ -11,3 +11,20 @@ logs/
 airflow/config/
 airflow/logs/
 .pytest_cache/
+
+# Local Airflow state
+airflow/local.env
+
+$ignoreRules = @(
+    "backups/"
+    ".env"
+    "airflow/local.env"
+    "airflow/config/"
+    "airflow/logs/"
+)
+
+foreach ($rule in $ignoreRules) {
+    if (!(Select-String -Path .gitignore -Pattern $rule -SimpleMatch -Quiet)) {
+        Add-Content -Path .gitignore -Value $rule
+    }
+}

@@ -1,0 +1,38 @@
+services:
+  kafka-consumer:
+    image: ecommerce-airflow:3.2.2-python3.11
+    pull_policy: never
+
+    init: true
+    restart: unless-stopped
+    working_dir: /opt/project
+
+    entrypoint:
+      - python
+
+    command:
+      - -u
+      - /opt/project/src/orchestration/kafka_stream.py
+      - --broker
+      - kafka:29092
+      - consume
+
+    env_file:
+      - .env
+
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      PYTHONPATH: /opt/project/src
+
+    volumes:
+      - ./src:/opt/project/src:ro
+      - ./sql:/opt/project/sql:ro
+      - ./data:/opt/project/data
+
+    networks:
+      - pipeline
+
+    depends_on:
+      kafka:
+        condition: service_healthy
