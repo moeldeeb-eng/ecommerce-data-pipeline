@@ -14,6 +14,7 @@ The pipeline includes data validation, source-to-warehouse reconciliation, dupli
 
 - [Final presentation](docs/presentation/Project_Presentation_Final_v3.pptx)
 - [Startup and end-to-end test steps](docs/demo/Pipeline_Startup_and_Test_Steps_EN.md)
+- [Roadmap & Dashboard](https://ecommerce-data-pipeline-depi.streamlit.app/)
 
 The execution guide contains ordered actions, commands, expected results and completion checks. Execute its commands locally against the prepared project environment.
 
