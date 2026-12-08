@@ -1,6 +1,22 @@
-# E-commerce Data Pipeline
+# E-Commerce Data Pipeline
 
-Real Amazon product snapshots combined with explicitly fictional store transactions, loaded into PostgreSQL and a star schema and orchestrated with Airflow.
+A DEPI Data Engineering graduation project that transforms observed Amazon product metadata and simulated store transactions into a validated PostgreSQL warehouse and interactive Power BI reports.
+
+The project uses Playwright and BeautifulSoup for extraction, Pandas and Decimal for processing, PostgreSQL for transactional loading and warehouse modeling, Airflow for orchestration, and Kafka for micro-batch ingestion. Docker runs the project services.
+
+Customers, orders, payments and sale prices are simulated. Product categories are project classifications derived from titles, not official Amazon taxonomy. Realized item revenue includes completed orders and excludes shipping.
+
+The pipeline includes data validation, source-to-warehouse reconciliation, duplicate-safe batch replay, offline tests and a separate read-only Airflow retry demonstration.
+
+![Project Roadmap](docs/presentation/infograph.jpg)
+
+**Presentation and execution guide**
+
+- [Final presentation](docs/presentation/Project_Presentation_Final_v3.pptx)
+- [Startup and end-to-end test steps](docs/demo/Pipeline_Startup_and_Test_Steps_EN.md)
+
+The execution guide contains ordered actions, commands, expected results and completion checks. Execute its commands locally against the prepared project environment.
+
 
 ## Verified project scale
 
